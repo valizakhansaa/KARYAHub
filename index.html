@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>KARYAHub — prototype UI/UX</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
+<style>
+:root{--page:#fff3df;--bg:#feecd6;--card:#fff;--ink:#111;--mut:#8f8f8f;--nav:#6f6a6a;--cr:#ad1b44;--on:#fff;--chip:#fff3d6;--feat:#ffe9b8;--tag:#fde7b5;--tagink:#b8365a;--track:#e4b3c0;--line:#e6d9c8;--ok:#0b8a4b;--ai:#ffd3c4;--sh:0 8px 22px rgba(120,70,30,.14);color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--page:#1c1116;--bg:#261720;--card:#33212a;--ink:#fbeaf0;--mut:#c4a5b1;--nav:#d9bcc7;--cr:#ff7a9f;--on:#3b0a1f;--chip:#4a2e38;--feat:#4a2e38;--tag:#4a2e38;--tagink:#ffb3c8;--track:#5c3443;--line:#55353f;--ok:#5fd6a0;--ai:#5a2e33;--sh:0 8px 22px rgba(0,0,0,.35);color-scheme:dark}}
+:root[data-theme="dark"]{--page:#1c1116;--bg:#261720;--card:#33212a;--ink:#fbeaf0;--mut:#c4a5b1;--nav:#d9bcc7;--cr:#ff7a9f;--on:#3b0a1f;--chip:#4a2e38;--feat:#4a2e38;--tag:#4a2e38;--tagink:#ffb3c8;--track:#5c3443;--line:#55353f;--ok:#5fd6a0;--ai:#5a2e33;--sh:0 8px 22px rgba(0,0,0,.35);color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{font:15px/1.4 Poppins,"Segoe UI",system-ui,sans-serif;background:var(--page);color:var(--ink)}
+.app{display:flex;height:100%}
+#side{width:270px;flex:none;background:var(--card);padding:18px 14px;display:flex;flex-direction:column;gap:6px;overflow-y:auto}
+#side[hidden]{display:none}
+.brand{display:flex;align-items:center;gap:8px;padding:0 4px 16px}
+.brand svg{width:58px;height:58px;flex:none}
+.brand b{display:block;color:var(--cr);font-size:25px;line-height:1.1}
+.brand span{color:var(--cr);font-size:12px;line-height:1.2;display:block}
+#side a{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:26px;text-decoration:none;color:var(--nav);font-weight:700;font-size:17px}
+#side a i{font-style:normal;font-size:24px;width:30px;text-align:center}
+#side a.on{background:var(--chip);color:var(--cr)}
+main{flex:1;overflow-y:auto;padding:26px 40px 30px;background:var(--bg)}
+.scr[hidden]{display:none}
+.tag{display:block;width:max-content;min-width:250px;text-align:center;background:var(--tag);color:var(--tagink);font-weight:700;padding:9px 28px;border-radius:99px}
+h1{font-size:32px;line-height:1.15;margin:10px 0 2px}
+.sub{color:var(--mut);margin-bottom:14px}
+label{display:block;font-weight:700;margin:12px 0 6px}
+input,select{width:100%;padding:13px 22px;border:1px solid var(--line);border-radius:99px;background:var(--card);color:var(--ink);font-family:inherit;font-size:16px;box-shadow:var(--sh)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:30px;padding:16px 22px;box-shadow:var(--sh)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:8px 22px;font-family:inherit;font-size:15px;cursor:pointer;box-shadow:var(--sh)}
+.chip.on{background:var(--cr);color:var(--on);border-color:var(--cr)}
+.sk{display:inline-block;background:var(--chip);color:var(--cr);border-radius:99px;padding:5px 20px;font-size:14px}
+.btn{display:block;width:max-content;min-width:340px;max-width:100%;margin:18px auto 0;background:var(--cr);color:var(--on);border:0;border-radius:99px;padding:14px 32px;font-family:inherit;font-size:18px;font-weight:500;text-align:center;text-decoration:none;cursor:pointer}
+.btn.l{margin-left:0}
+.mut{color:var(--mut);font-size:13px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.bar{height:10px;background:var(--track);border-radius:99px;overflow:hidden;margin:5px 0 10px}
+.bar i{display:block;height:100%;background:var(--cr);border-radius:99px;transition:width .3s}
+.ok{color:var(--ok);font-weight:700}
+.big{color:var(--cr);font-weight:700;font-size:26px;line-height:1.1}
+.hero{max-width:980px;margin:0 auto;text-align:center}
+.hero svg{width:92px;height:92px;filter:drop-shadow(0 6px 8px rgba(0,0,0,.2))}
+.hero h1{font-size:54px;color:var(--cr);margin:0}
+.hero .tl{color:var(--cr);margin-bottom:14px}
+.feat{display:flex;gap:22px;align-items:center;text-align:left;background:var(--feat);border:4px solid var(--cr);border-radius:50px;padding:12px 32px;margin-bottom:12px}
+.feat i{font-style:normal;font-size:38px}
+.feat b{display:block;color:var(--cr);font-size:20px}
+.feat span{color:var(--cr);font-size:17px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.cards .card{display:flex;flex-direction:column;gap:8px;min-height:190px;padding:14px 22px}
+.cards .card .row:last-child{margin-top:auto}
+.slot{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--cr)}
+.slot:last-child{border:0}
+.av{width:44px;height:44px;border-radius:50%;background:var(--cr);color:var(--on);display:grid;place-items:center;font-weight:700;flex:none}
+.slot.empty .av{background:transparent;color:var(--cr);border:3px dotted var(--cr)}
+.task{display:flex;gap:14px;align-items:center;cursor:pointer;padding:10px 0;border-bottom:1px solid var(--cr)}
+.task:last-child{border:0}
+.box{width:30px;height:30px;border-radius:8px;border:3px solid var(--cr);flex:none;display:grid;place-items:center;color:var(--on);font-size:16px}
+.task.done .box{background:var(--cr)}
+.task.done .box::after{content:"✓"}
+.task.done span{text-decoration:line-through;color:var(--mut)}
+.ai{background:var(--ai);border:1px solid var(--line);border-radius:99px;padding:8px 18px;font-size:14px;margin-top:12px}
+.hl{background:var(--cr);color:var(--on);border-radius:30px;padding:12px 26px;margin:14px 0}
+.hl b{font-size:24px;display:block}
+.chart{display:grid;grid-template-columns:26px 1fr;gap:6px;margin-top:8px}
+.ya{display:flex;flex-direction:column-reverse;justify-content:space-between;font-size:10px;height:170px;text-align:right;margin-top:-6px}
+.plot{height:170px;display:flex;gap:10px;align-items:flex-end;padding:0 4px;border-bottom:1px solid var(--line);background:repeating-linear-gradient(to top,var(--line) 0 1px,transparent 1px 34px)}
+.plot i{flex:1;background:var(--cr);border-radius:4px 4px 0 0}
+.xl{display:flex;gap:10px;font-size:10px;padding:2px 4px}.xl span{flex:1;text-align:center}
+.note{text-align:center;color:var(--mut);font-size:12px;margin-top:16px}
+#up{display:none;margin-top:12px}
+@media(max-width:820px){
+.app{flex-direction:column-reverse}
+#side{width:100%;flex-direction:row;padding:6px;gap:2px;overflow-x:auto}
+.brand{display:none}
+#side a{flex:1;flex-direction:column;gap:0;padding:6px 4px;font-size:10px;border-radius:16px;text-align:center}
+#side a i{font-size:20px}
+main{padding:20px 16px}
+.g2,.cards{grid-template-columns:1fr}
+h1{font-size:26px}.hero h1{font-size:40px}
+.btn{min-width:0;width:100%}
+.feat{padding:10px 18px;gap:12px;border-radius:30px}.feat span{font-size:14px}
+}
+</style></head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><ellipse id="pt" cx="0" cy="-27" rx="9" ry="21" fill="#ffc933" stroke="#ad1b44" stroke-width="5"/></defs>
+<symbol id="logo" viewBox="-52 -52 104 104"><use href="#pt"/><use href="#pt" transform="rotate(45)"/><use href="#pt" transform="rotate(90)"/><use href="#pt" transform="rotate(135)"/><use href="#pt" transform="rotate(180)"/><use href="#pt" transform="rotate(225)"/><use href="#pt" transform="rotate(270)"/><use href="#pt" transform="rotate(315)"/><circle r="13" fill="#ffc933" stroke="#ad1b44" stroke-width="4"/></symbol></svg>
+<div class="app">
+<main id="main">
+
+<section class="scr hero" id="s-mulai">
+  <svg><use href="#logo"/></svg>
+  <h1>KARYAHub</h1>
+  <p class="tl">“Dari Konsumen menjadi Pencipta”</p>
+  <div class="feat"><i>❗</i><div><b>MASALAH NYATA</b><span>Proyek berawal dari kebutuhan UMKM warga</span></div></div>
+  <div class="feat"><i>👥</i><div><b>TIM LINTAS KEAHLIAN</b><span>Desain, pertanian, ekonomi, saling melengkapi</span></div></div>
+  <div class="feat"><i>💡</i><div><b>USAHA &amp; LAPANGAN KERJA</b><span>Proyek berawal dari kebutuhan UMKM warga</span></div></div>
+  <a class="btn" href="#map" style="min-width:200px">Start</a>
+</section>
+
+<section class="scr" id="s-map" hidden>
+  <span class="tag">KARYA-Map TAHAP 1</span>
+  <h1>KENALI POTENSIMU</h1>
+  <p class="sub">isi profil singkat, lalu sistem merekomendasikan masalah yang cocok</p>
+  <label>Nama</label><input id="nm" value="Rania Putri">
+  <label>Asal daerah</label>
+  <select><option>Kab. Bantul</option><option>Kab. Gunungkidul</option><option>Kab. Sleman</option><option>Kab. Kulon Progo</option></select>
+  <label>Keahlian (pilih lebih dari satu)</label>
+  <div class="chips pick"><button class="chip">Desain</button><button class="chip">Pertanian</button><button class="chip">Ekonomi</button><button class="chip">Teknologi</button><button class="chip">Pemasaran</button><button class="chip">Pendidikan</button></div>
+  <label>Waktu per minggu</label>
+  <select><option>5-8 jam</option><option>9-12 jam</option><option>13 jam atau lebih</option></select>
+  <div class="card" id="hasil" style="margin-top:16px;border-radius:26px"></div>
+  <a class="btn" href="#bursa">Lihat masalah yang cocok</a>
+</section>
+
+<section class="scr" id="s-bursa" hidden>
+  <span class="tag">LOCAL PROBLEM EXCHANGE</span>
+  <h1>Bursa Permasalahan Lokal</h1>
+  <p class="sub">Masalah nyata dari masyarakat dan UMKM, Pilih yang sesuai keahlianmu</p>
+  <div class="chips flt" style="margin-bottom:14px"><button class="chip on" data-f="all">Semua</button><button class="chip" data-f="tani">Pertanian</button><button class="chip" data-f="umkm">UMKM</button><button class="chip" data-f="wisata">Wisata</button></div>
+  <div class="cards">
+    <div class="card" data-k="tani"><b>Petani sulit jual panen langsung ke konsumen</b><span class="mut">Kelompok Tani Sido Makmur - Gunungkidul</span><div class="chips"><span class="sk">Pertanian</span><span class="sk">Pemasaran</span><span class="sk">Teknologi</span></div><div class="row"><span class="ok">Cocok 92%</span><a class="chip on" href="#team" style="text-decoration:none">Ambil masalah</a></div></div>
+    <div class="card" data-k="umkm"><b>Pengrajin batik belum punya katalog digital</b><span class="mut">Batik Tulis Bu Sri - Bantul</span><div class="chips"><span class="sk">Desain</span><span class="sk">Teknologi</span></div><div class="row"><span class="ok">Cocok 85%</span></div></div>
+    <div class="card" data-k="umkm"><b>Warung kesulitan mencatat penjualan</b><span class="mut">Warung Mbak Dewi - Sleman</span><div class="chips"><span class="sk">Ekonomi</span><span class="sk">Teknologi</span></div><div class="row"><span class="ok">Cocok 61%</span></div></div>
+    <div class="card" data-k="wisata"><b>Desa wisata sulit memasarkan paket wisata</b><span class="mut">Pokdarwis Nglanggeran - Gunungkidul</span><div class="chips"><span class="sk">Pemasaran</span><span class="sk">Desain</span></div><div class="row"><span class="ok">Cocok 88%</span></div></div>
+  </div>
+  <button class="btn" id="upb">+ Unggah masalah (untuk UMKM/Warga)</button>
+  <div class="card" id="up"><label style="margin-top:0">Masalah yang dihadapi</label><input placeholder="Contoh: sulit mencatat stok"><label>Nama usaha &amp; lokasi</label><input placeholder="Nama usaha, kabupaten"><button class="btn l" id="sendp" style="min-width:0">Kirim ke bursa</button></div>
+</section>
+
+<section class="scr" id="s-team" hidden>
+  <span class="tag">KARYA-Team Tahap 2</span>
+  <h1>Tim lintas keahlian</h1>
+  <p class="sub">Sistem mencari anggota yang melengkapi keahlian yang masih kurang</p>
+  <div class="g2">
+    <div class="card"><span class="mut">Masalah terpilih</span><br><b>Petani sulit jual panen langsung ke konsumen</b></div>
+    <div class="card">
+      <div class="slot"><div class="av">R</div><div><b>Rani</b><br><span class="mut">Desain &amp; Pemasaran</span></div></div>
+      <div class="slot"><div class="av">B</div><div><b>Bima</b><br><span class="mut">Pertanian</span></div></div>
+      <div class="slot"><div class="av">S</div><div><b>Salsa</b><br><span class="mut">Ekonomi</span></div></div>
+      <div class="slot empty" id="slot"><div class="av" id="slotav">+</div><div><b id="slotn">Dicari: Teknologi</b><br><span class="mut" id="slots">Belum ada anggota</span></div></div>
+    </div>
+  </div>
+  <p class="mut" id="cnt" style="margin-top:14px">3 dari 4 keahlian terpenuhi</p>
+  <div class="bar" style="background:var(--card)"><i id="cbar" style="width:75%"></i></div>
+  <button class="btn l" id="inv" style="background:var(--card);color:var(--cr);border:1px solid var(--cr);margin-top:6px">Undang anggota yang cocok</button>
+  <a class="btn l" href="#lab" style="margin-top:12px">Mulai proyek</a>
+</section>
+
+<section class="scr" id="s-lab" hidden>
+  <span class="tag">KARYA-Lab Tahap 3</span>
+  <h1>Ruang Proyek</h1>
+  <p class="sub">Belajar sambil membangun produk bersama mentor</p>
+  <div class="g2">
+    <div class="card slot" style="border-bottom:1px solid var(--line)"><div class="av" style="background:var(--chip);color:var(--cr)">PS</div><div><b>Pak Sugeng</b><br><span class="mut">Mentor - pemasaran produk pertanian</span></div></div>
+    <div class="card">
+      <div class="row"><b>Checklist prototipe</b><span class="mut" id="tp">0 dari 5</span></div>
+      <div class="bar" style="background:var(--chip)"><i id="tbar" style="width:0%"></i></div>
+      <div class="task"><div class="box"></div><span>Wawancara 5 petani</span></div>
+      <div class="task"><div class="box"></div><span>Survei harga di pasar</span></div>
+      <div class="task"><div class="box"></div><span>Rancang alur pemesanan</span></div>
+      <div class="task"><div class="box"></div><span>Buat desain halaman toko</span></div>
+      <div class="task"><div class="box"></div><span>Uji coba dengan 10 pembeli</span></div>
+    </div>
+  </div>
+  <label>Asisten AI</label>
+  <div class="chips ai-c"><button class="chip" data-a="Harga cabai di tingkat petani dan konsumen berbeda cukup jauh. Itu celah yang bisa dijembatani lewat pemesanan langsung.">Riset harga</button><button class="chip" data-a="Draf struktur halaman toko: foto hasil panen, harga per kilo, tombol pesan, dan jadwal antar.">Draf halaman toko</button></div>
+  <div class="ai" id="ai">Draf struktur halaman toko: foto hasil panen, harga per kilo, tombol pesan, dan jadwal antar.</div>
+  <a class="btn l" href="#market">Uji ke pasar</a>
+</section>
+
+<section class="scr" id="s-market" hidden>
+  <span class="tag">KARYA-Market Tahap 4</span>
+  <h1>Validasi pasar</h1>
+  <p class="sub">Produk diuji ke calon pengguna sebelum dikembangkan</p>
+  <div class="g2">
+    <div class="card"><div class="big">48</div><span class="mut">Responden survei</span></div>
+    <div class="card"><div class="big">10</div><span class="mut">Pembeli uji coba</span></div>
+    <div class="card"><div class="row"><b>Minat membeli</b><span class="big" style="font-size:20px">78%</span></div><div class="bar"><i style="width:78%"></i></div><div class="row"><b>Petani bersedia bergabung</b><span class="big" style="font-size:18px">9 dari 12</span></div><div class="bar"><i style="width:75%"></i></div></div>
+    <div class="card"><span class="mut">Masukan pengguna</span><br><b style="font-size:13px">“Senang bisa beli langsung, tapi jadwal antarnya perlu jelas”</b></div>
+  </div>
+  <div class="card row" style="margin-top:16px;border-radius:99px;border-color:var(--cr)"><b>Status validasi</b><span class="chip on" style="cursor:default">Tervalidasi</span></div>
+  <a class="btn l" href="#grow">Lanjut ke pengembangan usaha</a>
+</section>
+
+<section class="scr" id="s-grow" hidden>
+  <span class="tag">KARYA-Grow Tahap 5</span>
+  <h1>Dasbor Usaha</h1>
+  <p class="sub">Perkembangan usaha yang lahir dari proyek</p>
+  <div class="g2">
+    <div class="card"><div class="big">Rp 4,2 jt</div><span class="mut">Pendapatan bulan ini</span></div>
+    <div class="card"><div class="big">37</div><span class="mut">Pelanggan aktif</span></div>
+  </div>
+  <div class="hl"><b>3 pekerjaan berbayar baru</b>Admin pesanan - pengemasan - kurir lokal</div>
+  <div class="g2">
+    <div class="card"><b>Pendapatan 6 bulan</b>
+      <div class="chart"><div class="ya"><span>0</span><span>20</span><span>40</span><span>60</span><span>80</span><span>100</span></div>
+      <div><div class="plot"><i style="height:40%"></i><i style="height:50%"></i><i style="height:60%"></i><i style="height:70%"></i><i style="height:80%"></i><i style="height:90%"></i></div><div class="xl"><span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>Mei</span><span>Jun</span></div></div></div></div>
+    <div class="card"><b>Indikator keberhasilan</b>
+      <div class="row mut" style="margin-top:8px"><span>Usaha masih aktif setelah 6 bulan</span><b style="font-size:20px">85%</b></div><div class="bar"><i style="width:85%"></i></div>
+      <div class="row mut"><span>Peserta dari wilayah non perkotaan</span><b style="font-size:20px">64%</b></div><div class="bar"><i style="width:64%"></i></div></div>
+  </div>
+  <div class="card" style="margin-top:16px;padding:10px 22px"><b>Mitra</b><br><span class="mut">Toko Tani Jogja-RM Sinar Minang-Dinas Pertanian</span></div>
+  <p class="note">Yang dihitung sebagai pekerjaan baru: orang yang dibayar, bukan peserta pelatihan. Data ilustrasi</p>
+</section>
+
+</main>
+<nav id="side" hidden>
+  <div class="brand"><svg><use href="#logo"/></svg><div><b>KARYAHub</b><span>“Dari Konsumen menjadi Pencipta”</span></div></div>
+  <a href="#map"><i>🧭</i>KARYA-Map</a><a href="#bursa"><i>🏪</i>Bursa</a><a href="#team"><i>👥</i>KARYA-Team</a><a href="#lab"><i>🧪</i>KARYA-Lab</a><a href="#market"><i>📊</i>KARYA-Market</a><a href="#grow"><i>🌱</i>KARYA-Grow</a>
+</nav>
+</div>
+<script>
+const R=['mulai','map','bursa','team','lab','market','grow'];
+function go(){
+  let r=location.hash.slice(1); if(!R.includes(r)) r='mulai';
+  document.querySelectorAll('.scr').forEach(s=>s.hidden=s.id!=='s-'+r);
+  document.getElementById('side').hidden=(r==='mulai');
+  document.querySelectorAll('#side a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+r));
+  document.getElementById('main').scrollTop=0;
+}
+addEventListener('hashchange',go); go();
+const P=[{n:'Petani sulit jual panen langsung ke konsumen',s:['Pertanian','Pemasaran','Teknologi']},{n:'Pengrajin batik belum punya katalog digital',s:['Desain','Teknologi']},{n:'Warung kesulitan mencatat penjualan',s:['Ekonomi','Teknologi']},{n:'Desa wisata sulit memasarkan paket wisata',s:['Pemasaran','Desain']}];
+function esc(s){return s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function mapRes(){
+  const sel=[...document.querySelectorAll('.pick .chip.on')].map(c=>c.textContent);
+  const nm=esc(document.getElementById('nm').value.trim()||'kamu');
+  const h=document.getElementById('hasil');
+  if(!sel.length){h.innerHTML='<b style="font-size:20px">Hasil Pemetaan</b><br><span class="mut">pilih minimal satu keahlian di atas untuk melihat masalah yang cocok</span>';return}
+  const r=P.map(p=>({n:p.n,s:p.s,m:Math.round(p.s.filter(x=>sel.includes(x)).length/p.s.length*100)})).sort((a,b)=>b.m-a.m).slice(0,3);
+  const miss=r[0].s.filter(x=>!sel.includes(x));
+  h.innerHTML=`<b style="font-size:20px">Hasil Pemetaan untuk ${nm}</b><br><span class="mut">Keahlian: ${sel.join(', ')}</span>`+
+    r.map(x=>`<div style="margin-top:10px"><div class="row"><span>${x.n}</span><b class="ok">${x.m}%</b></div><div class="bar" style="margin-bottom:0"><i style="width:${x.m}%"></i></div></div>`).join('')+
+    `<p class="mut" style="margin-top:10px">${miss.length?'Untuk masalah teratas, tim kamu masih butuh: '+miss.join(', ')+'.':'Keahlianmu sudah menutup semua kebutuhan masalah teratas.'}</p>`;
+}
+document.querySelectorAll('.pick .chip').forEach(c=>c.onclick=()=>{c.classList.toggle('on');mapRes()});
+document.getElementById('nm').oninput=mapRes;
+mapRes();
+document.querySelectorAll('.flt .chip').forEach(c=>c.onclick=()=>{
+  document.querySelectorAll('.flt .chip').forEach(x=>x.classList.remove('on')); c.classList.add('on');
+  document.querySelectorAll('.cards .card').forEach(k=>k.style.display=(c.dataset.f==='all'||k.dataset.k===c.dataset.f)?'':'none');
+});
+document.getElementById('upb').onclick=()=>{const u=document.getElementById('up');u.style.display=u.style.display==='block'?'none':'block'};
+document.getElementById('sendp').onclick=e=>{e.target.textContent='Terkirim ✓'};
+document.getElementById('inv').onclick=()=>{
+  document.getElementById('slot').classList.remove('empty');
+  document.getElementById('slotav').textContent='D';
+  document.getElementById('slotn').textContent='Dimas';
+  document.getElementById('slots').textContent='Teknologi · bergabung';
+  document.getElementById('cnt').textContent='4 dari 4 keahlian terpenuhi';
+  document.getElementById('cbar').style.width='100%';
+  document.getElementById('inv').style.display='none';
+};
+function prog(){
+  const t=document.querySelectorAll('.task'),d=document.querySelectorAll('.task.done').length;
+  document.getElementById('tp').textContent=d+' dari '+t.length;
+  document.getElementById('tbar').style.width=(d/t.length*100)+'%';
+}
+document.querySelectorAll('.task').forEach(t=>t.onclick=()=>{t.classList.toggle('done');prog()});
+document.querySelectorAll('.ai-c .chip').forEach(c=>c.onclick=()=>{document.getElementById('ai').textContent=c.dataset.a});
+</script>
+</body></html>
